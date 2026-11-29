@@ -4,10 +4,10 @@ import java.time.LocalDate;
 
 public class Sistema {
 
-    private static String arquivo_vendas = "./vendas.txt";
-    private static String arquivo_cliente = "./cliente.txt";
-    private static String arquivo_item_de_vendas = "./item_de_vendas.txt";
-    private static String arquivo_produtos = "./produtos.txt";
+    private static String arquivo_vendas = "./arquivos/vendas.txt";
+    private static String arquivo_cliente = "./arquivos/cliente.txt";
+    private static String arquivo_item_de_vendas = "./arquivos/item_de_vendas.txt";
+    private static String arquivo_produtos = "./arquivos/produtos.txt";
     private ArrayList<Produto> produtos = new ArrayList<>();
     private ArrayList<Venda> vendas = new ArrayList<>();
     private ArrayList<Cliente> clientes = new ArrayList<>();
