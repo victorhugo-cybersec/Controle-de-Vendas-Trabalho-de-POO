@@ -30,6 +30,14 @@ public class Produto {
     public int get_estoque_minimo() {
         return this.estoque_minimo;
     }
+    
+     public double get_valor_venda() {
+        return this.valor_venda;
+    }
+
+    public double get_valor_compra() {
+        return this.valor_compra;
+    }
 
     public int get_estoque() {
         return this.estoque;
@@ -46,6 +54,13 @@ public class Produto {
 
     public void set_nome(String nome) {
         this.nome = nome;
+    }
+    
+    public void set_valor_compra(double valor_compra){
+        this.valor_compra = valor_compra;
+    }
+     public void set_valor_venda(double valor_venda){
+        this.valor_venda = valor_venda;
     }
 }
 
