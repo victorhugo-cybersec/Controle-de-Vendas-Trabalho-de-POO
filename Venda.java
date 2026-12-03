@@ -11,8 +11,8 @@ public class Venda {
     private int codigo_cliente;
 
     Venda(String data_venda, String data_vencimento,String  tipo_venda, int codigo_cliente, ArrayList<Produto> produtos, ArrayList<Integer> quantidade_produto){
-        ultimo_codigo++;
-        codigo = ultimo_codigo;
+        this.codigo = ultimo_codigo + 1;
+        ultimo_codigo = this.codigo;
         this.produtos = produtos;
         this.quantidade_produto = quantidade_produto;
         this.tipo_venda = tipo_venda;
@@ -63,5 +63,9 @@ public class Venda {
 
     public int get_codigo_cliente(){
         return this.codigo_cliente;
+    }
+    
+    public String get_tipo_venda(){
+        return this.tipo_venda;
     }
 }
