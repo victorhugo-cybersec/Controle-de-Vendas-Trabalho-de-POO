@@ -10,8 +10,8 @@ public class Produto {
 
 
     public Produto(int estoque, int estoque_minimo, String nome, int codigo){
-            ultimo_codigo++;
-            codigo = ultimo_codigo;
+            this.codigo = ultimo_codigo + 1;
+            ultimo_codigo = this.codigo;
             this.codigo = codigo;
             this.estoque = estoque;
             this.estoque_minimo = estoque_minimo;
