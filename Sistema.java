@@ -1,4 +1,5 @@
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -10,11 +11,57 @@ public class Sistema {
     private static LocalDate data = LocalDate.now();
     private Gerenciador_de_Arquivos arquivos = new Gerenciador_de_Arquivos();
 
-    public Sistema(ArrayList<Produto> produtos, ArrayList<Venda> vendas, ArrayList<Cliente> clientes){
+    public Sistema(Gerenciador_de_Arquivos arquivos, ArrayList<Object> produtos, ArrayList<Object> vendas, ArrayList<Object> clientes) throws IOException {
 
-        this.produtos = produtos;
-        this.vendas = vendas;
-        this.clientes = clientes;
+        this.arquivos = arquivos;
+
+        if(produtos != null){
+
+            ArrayList<Produto> novoprodutos = new ArrayList();
+
+            for(Object p : produtos){
+
+                Produto produto = (Produto) p;
+
+                novoprodutos.add(produto);
+
+            }
+
+            this.produtos = novoprodutos;
+
+        }
+
+        if(vendas != null){
+
+            ArrayList<Venda> novovendas = new ArrayList<>();
+
+            for(Object v : vendas){
+
+                Venda venda = (Venda) v;
+
+                novovendas.add(venda);
+
+            }
+
+            this.vendas = novovendas;
+
+        }
+
+        if(clientes != null){
+
+            ArrayList<Cliente> novoclientes = new ArrayList<>();
+
+            for(Object c : clientes){
+
+                Cliente cliente = (Cliente) c;
+
+                novoclientes.add(cliente);
+
+            }
+
+            this.clientes = novoclientes;
+
+        }
 
     }
 
@@ -46,10 +93,23 @@ public class Sistema {
     
     // consulta
 
-    public int n_vendas_num_periodo(){
+    public String get_produto_abaixo_estoque_min(){
 
-        this.arquivos.
-
+        StringBuilder result = new StringBuilder();
+        
+        for (Produto p : this.produtos){
+        
+            if (p.get_estoque() < p.get_estoque_minimo()){
+        
+                result.append(p.get_codigo());
+                result.append(" - ");
+                result.append(p.get_nome());
+                result.append("\n");
+            }
+        }
+        
+        return result.toString();
+    
     }
 
 }

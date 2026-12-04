@@ -16,6 +16,9 @@ public class Gerenciador_de_Arquivos {
     private final String arquivo_item_de_vendas = "./arquivos/item_de_vendas.txt";
     private final String arquivo_produtos = "./arquivos/produtos.txt";
 
+    // para recuperar o "último_código" das classes.
+    private final String arquivo_codigos = "./arquivos/codigos.txt";
+
     // caminho para arquivos temporários (para deletar/substituir linhas) (só é backend, evitar criação desse/nesse arquivo)
 
     private final String arquivo_vendas_temp = "./arquivos/vendas_temp.txt";
@@ -77,17 +80,17 @@ public class Gerenciador_de_Arquivos {
 
             }
 
-            default -> throw new IOException(); // esse estilo de switch, foi o vscode que recomendou, não coloquei em IA.
+            case "codigos" -> {
+
+                return this.arquivo_codigos;
+
+            }
+
+            default -> throw new IOException("Esse caminho do arquivo não existe."); // esse estilo de switch, foi o vscode que recomendou, não coloquei em IA.
 
         }
 
     }
-
-    // sessão de verificação dos arquivos e alimentação do sistema
-
-    // verifica se os arquivos estão vazios
-
-    
 
     // sessão de interação com os arquivos
 
@@ -210,6 +213,117 @@ public class Gerenciador_de_Arquivos {
             }
 
             return "";
+            
+        } catch(IOException e){
+
+            throw e;
+
+        }
+
+    }
+
+    // receber dados do arquivo
+
+    public Object instanciar_por_linha(String tipo_classe, String linha) throws IOException{
+
+        try{
+
+            String[] lista_dados = linha.split(";;");
+
+            // esse bloco de código antes do switch foi feito para pegar a linha do arquivo codigos e ver os ultimos códigos de cada classe para reatribuir elas após reinicialização do programa
+
+            ArrayList<String> temp = new ArrayList();
+            temp.add("");
+
+            String linha_codigos = procurar_linha("codigos", temp);
+
+            switch(tipo_classe){
+
+                case "c" -> {
+
+                    int ultimo_codigo = Integer.parseInt(linha_codigos.split(";;")[0]);
+
+                    Cliente c = new Cliente(ultimo_codigo, lista_dados[1], lista_dados[2], lista_dados[3]);
+
+                    return c;
+                    
+                }
+
+                case "i" -> {
+
+
+                    //Item_de_Vendas i = new Item_de_Vendas(lista_dados[0], lista_dados[1], lista_dados[2], lista_dados[3], lista_dados[4]);
+
+                    //return i;
+
+                }
+
+                case "p" -> {
+
+                    //int ultimo_codigo = Integer.parseInt(linha_codigos.split(";;")[1]);
+
+                    //Produto p = new Produto(ultimo_codigo, lista_dados[1], lista_dados[2], lista_dados[3], lista_dados[4], lista_dados[5]);
+
+                    //return p;
+
+                }
+                
+                case "v" -> {
+
+                    //int ultimo_codigo = Integer.parseInt(linha_codigos.split(";;")[2]);
+
+                    //Venda v = new Venda(ultimo_codigo, lista_dados[1], lista_dados[2], lista_dados[3], lista_dados[4], lista_dados[5]);
+
+                    //return v;
+
+                }
+
+            }
+
+            return null;
+
+        } catch(IOException e){
+
+            throw e;
+
+        }
+
+
+    }
+
+    public ArrayList<Object> criar_lista_por_arquivo(String tipo_classe) throws IOException{
+        
+        ArrayList<Object> resposta = new ArrayList();
+
+        try {
+
+            if(Files.size(Path.of(this.caminho_por_tipo_de_classe(tipo_classe))) == 0){
+
+                return null;
+
+            }
+
+        } catch (IOException e){
+
+            throw e;
+
+        }
+
+        try (
+            
+        BufferedReader reader = Files.newBufferedReader(Path.of(caminho_por_tipo_de_classe(tipo_classe)))
+        
+        ) {
+
+            String linha_atual;
+
+            while ((linha_atual = reader.readLine()) != null) {
+
+                resposta.add(this.instanciar_por_linha(tipo_classe, linha_atual));
+
+            }
+
+            return resposta;
             
         } catch(IOException e){
 

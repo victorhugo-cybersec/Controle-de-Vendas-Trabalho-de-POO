@@ -6,17 +6,7 @@ public class Cliente {
     private String endereco;
     private String telefone;
 
-    public Cliente(String nome, String endereco, String telefone) {
-
-        ultimo_codigo++;
-        this.codigo_cliente = ultimo_codigo;
-        this.nome = nome;
-        this.endereco = endereco;
-        this.telefone = telefone;
-
-    }
-
-    public Cliente(String nome, String endereco, String telefone, int ultimo_codigo){
+    public Cliente(int ultimo_codigo, String nome, String endereco, String telefone){
 
         this.codigo_cliente = ultimo_codigo + 1;
         this.ultimo_codigo = codigo_cliente;
