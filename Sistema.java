@@ -177,6 +177,46 @@ public class Sistema {
 
     }
 
+    public Produto consultar_produto(int codigo_produto){
+
+        return this.produtos.get(codigo_produto);
+
+    }
+
+    public void excluir_produto(int codigo_produto) throws IOException{
+
+        try{
+
+            arquivos.deletar_linha("p", this.arquivos.montar_linha(this.produtos.get(codigo_produto).get_tudo()));
+
+            this.produtos.set(codigo_produto, null);
+
+        } catch(IOException e){
+
+            throw e;
+
+        }
+
+    }
+
+    public void alterar_produto(int codigo_produto, String nome, double valor_compra, double valor_venda, int estoque, int estoque_minimo) throws IOException {
+
+        try {
+
+            Produto p = new Produto(codigo_produto, nome, valor_compra, valor_venda, estoque, estoque_minimo);
+
+            arquivos.substituir_linha("p", this.arquivos.montar_linha(this.produtos.get(codigo_produto).get_tudo()), this.arquivos.montar_linha(p.get_tudo()));
+
+            this.produtos.set(codigo_produto, p);
+            
+        } catch(IOException e) {
+        
+            throw e;
+        
+        }
+
+    }
+
     // seção de vendas
 
     public boolean altera_estoque_produtos(int codigo_produto, int quantidade){

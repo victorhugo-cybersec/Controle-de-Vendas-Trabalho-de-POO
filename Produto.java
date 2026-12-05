@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Produto {
     
     private String nome;
@@ -57,15 +59,30 @@ public class Produto {
 
     }
 
-    public double valor_venda(){
+    public double get_valor_venda(){
 
         return this.valor_venda;
 
     }
 
-    public double valor_compra(){
+    public double get_valor_compra(){
 
         return this.valor_compra;
+
+    }
+
+    public ArrayList<Object> get_tudo(){
+
+        ArrayList<Object> resultado = new ArrayList<>();
+
+        resultado.add(this.codigo);
+        resultado.add(this.nome);
+        resultado.add(this.valor_compra);
+        resultado.add(this.valor_venda);
+        resultado.add(this.estoque);
+        resultado.add(this.estoque_minimo);
+
+        return resultado;
 
     }
 
