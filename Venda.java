@@ -6,13 +6,13 @@ public class Venda {
     private String data_venda;
     private String data_vencimento;
     private String tipo_venda;
-    private ArrayList<Produto> produtos;
+    private ArrayList<Interger> produtos;
     private ArrayList<Integer> quantidade_produto;
     private int codigo_cliente;
 
     Venda(String data_venda, String data_vencimento,String  tipo_venda, int codigo_cliente, ArrayList<Produto> produtos, ArrayList<Integer> quantidade_produto){
-        ultimo_codigo++;
-        codigo = ultimo_codigo;
+        this.codigo = ultimo_codigo + 1;
+        ultimo_codigo = this.codigo;
         this.produtos = produtos;
         this.quantidade_produto = quantidade_produto;
         this.tipo_venda = tipo_venda;
@@ -53,7 +53,7 @@ public class Venda {
         return quantidade_produto;
     }
 
-    public ArrayList<Produto> get_produtos(){
+    public ArrayList<Interger> get_produtos(){
         return produtos;
     }
 
@@ -63,5 +63,16 @@ public class Venda {
 
     public int get_codigo_cliente(){
         return this.codigo_cliente;
+    }
+    
+    public String get_tipo_venda(){
+        return this.tipo_venda;
+    }
+
+    public String get_data_venda(){
+    return this.data_venda;
+    }
+    public String get_data_vencimento(){
+    return this.data_vencimento;
     }
 }
