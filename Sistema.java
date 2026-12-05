@@ -149,25 +149,17 @@ public class Sistema {
 
             Produto p = new Produto(nome, valor_compra, valor_venda, estoque, estoque_minimo);
 
-            while (produtos.size() <= p.get_codigo()) {
+            while (this.produtos.size() <= p.get_codigo()) {
 
                 produtos.add(null);
 
             }
 
-            produtos.set(p.get_codigo(), p);
+            this.produtos.set(p.get_codigo(), p);
 
-            ArrayList linha = new ArrayList();
-            linha.add(p.get_codigo());
-            linha.add(nome);
-            linha.add(valor_compra);
-            linha.add(valor_venda);
-            linha.add(estoque);
-            linha.add(estoque_minimo);
+            String linha_montada = this.arquivos.montar_linha(p.get_tudo());
 
-            String linha_montada = arquivos.montar_linha(linha);
-
-            arquivos.adicionar_linha("p", linha_montada);
+            this.arquivos.adicionar_linha("p", linha_montada);
 
         } catch (IOException e){
 
@@ -187,7 +179,7 @@ public class Sistema {
 
         try{
 
-            arquivos.deletar_linha("p", this.arquivos.montar_linha(this.produtos.get(codigo_produto).get_tudo()));
+            this.arquivos.deletar_linha("p", this.arquivos.montar_linha(this.produtos.get(codigo_produto).get_tudo()));
 
             this.produtos.set(codigo_produto, null);
 
@@ -205,7 +197,7 @@ public class Sistema {
 
             Produto p = new Produto(codigo_produto, nome, valor_compra, valor_venda, estoque, estoque_minimo);
 
-            arquivos.substituir_linha("p", this.arquivos.montar_linha(this.produtos.get(codigo_produto).get_tudo()), this.arquivos.montar_linha(p.get_tudo()));
+            this.arquivos.substituir_linha("p", this.arquivos.montar_linha(this.produtos.get(codigo_produto).get_tudo()), this.arquivos.montar_linha(p.get_tudo()));
 
             this.produtos.set(codigo_produto, p);
             
@@ -213,6 +205,74 @@ public class Sistema {
         
             throw e;
         
+        }
+
+    }
+
+    // seção de clientes
+
+    public void cadastrar_novo_cliente(String nome, String endereco, String telefone) throws IOException {
+
+        try {
+
+            Cliente c = new Cliente(nome, endereco, telefone);
+
+            while (this.clientes.size() <= c.get_codigo()) {
+
+                this.clientes.add(null);
+
+            }
+
+            this.clientes.set(c.get_codigo(), c);
+
+            String linha_montada = this.arquivos.montar_linha(c.get_tudo());
+
+            this.arquivos.adicionar_linha("p", linha_montada);
+            
+        } catch(IOException e) {
+
+            throw e;
+
+        }
+
+    }
+
+    public Cliente consultar_cliente(int codigo_cliente){
+
+        return this.clientes.get(codigo_cliente);
+
+    }
+
+    public void excluir_cliente(int codigo_cliente) throws IOException {
+
+        try {
+
+            this.arquivos.deletar_linha("c", this.arquivos.montar_linha(this.clientes.get(codigo_cliente).get_tudo()));
+
+            this.clientes.set(codigo_cliente, null);
+            
+        } catch (IOException e) {
+
+            throw e;
+
+        }
+
+    }
+
+    public void alterar_cliente(int codigo_cliente, String nome, String endereco, String telefone) throws IOException{
+
+        try {
+
+            Cliente c = new Cliente(codigo_cliente, nome, endereco, telefone);
+
+            this.arquivos.substituir_linha("c", this.arquivos.montar_linha(this.clientes.get(codigo_cliente).get_tudo()), this.arquivos.montar_linha(c.get_tudo()));
+
+            this.clientes.set(codigo_cliente, c);
+            
+        } catch (IOException e) {
+        
+            throw e;
+            
         }
 
     }

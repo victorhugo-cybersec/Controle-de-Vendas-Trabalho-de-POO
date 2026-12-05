@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Cliente {
 
     private static int ultimo_codigo = 0;
@@ -48,6 +50,19 @@ public class Cliente {
     public String get_telefone(){
 
         return this.telefone;
+
+    }
+
+    public ArrayList<Object> get_tudo(){
+
+        ArrayList<Object> resultado = new ArrayList<>();
+
+        resultado.add(this.codigo);
+        resultado.add(this.nome);
+        resultado.add(this.endereco);
+        resultado.add(this.telefone);
+
+        return resultado;
 
     }
 
