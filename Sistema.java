@@ -141,4 +141,74 @@ public class Sistema {
     
     }
 
+    // seção de produtos
+
+    public void cadastrar_novo_produto(String nome, double valor_compra, double valor_venda, int estoque, int estoque_minimo) throws IOException {
+
+        try {
+
+            Produto p = new Produto(nome, valor_compra, valor_venda, estoque, estoque_minimo);
+
+            while (produtos.size() <= p.get_codigo()) {
+
+                produtos.add(null);
+
+            }
+
+            produtos.set(p.get_codigo(), p);
+
+            ArrayList linha = new ArrayList();
+            linha.add(p.get_codigo());
+            linha.add(nome);
+            linha.add(valor_compra);
+            linha.add(valor_venda);
+            linha.add(estoque);
+            linha.add(estoque_minimo);
+
+            String linha_montada = arquivos.montar_linha(linha);
+
+            arquivos.adicionar_linha("p", linha_montada);
+
+        } catch (IOException e){
+
+            throw e;
+
+        }
+
+    }
+
+    // seção de vendas
+
+    public boolean altera_estoque_produtos(int codigo_produto, int quantidade){
+
+        for (int i = 0; i < this.produtos.size(); i++){
+
+            if(this.produtos.get(i).get_codigo() == codigo_produto){
+
+                int estoque = this.produtos.get(i).get_estoque();
+
+                if((estoque - quantidade) >= 0){
+
+                    this.produtos.get(i).set_estoque(estoque - quantidade);
+
+                    return true;
+                
+                } else {
+                
+                    System.out.println("quantidade solicitada pelo produto de código" + this.produtos.get(i).get_codigo() + " está indisponível.");
+
+                    return false;
+                    
+                }
+
+            }
+
+        }
+
+        System.out.println("produto de código " + codigo_produto + " não foi");
+
+        return false;
+
+    }
+
 }

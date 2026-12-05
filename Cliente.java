@@ -1,15 +1,24 @@
 public class Cliente {
 
     private static int ultimo_codigo = 0;
-    private final int codigo_cliente;
+    private final int codigo;
     private String nome;
     private String endereco;
     private String telefone;
 
-    public Cliente(int ultimo_codigo, String nome, String endereco, String telefone){
+    public Cliente(int codigo, String nome, String endereco, String telefone){
 
-        this.codigo_cliente = ultimo_codigo + 1;
-        this.ultimo_codigo = codigo_cliente;
+        this.codigo = codigo;
+        this.nome = nome;
+        this.endereco = endereco;
+        this.telefone = telefone;
+
+    }
+
+    public Cliente(String nome, String endereco, String telefone){
+
+        Cliente.ultimo_codigo += 1;
+        this.codigo = Cliente.ultimo_codigo;
         this.nome = nome;
         this.endereco = endereco;
         this.telefone = telefone;
@@ -18,9 +27,9 @@ public class Cliente {
     
     // getters
 
-    public int get_codigo_cliente(){
+    public int get_codigo(){
 
-        return this.codigo_cliente;
+        return this.codigo;
 
     }
 
@@ -43,6 +52,12 @@ public class Cliente {
     }
 
     // setters
+
+    public void set_ultimo_codigo(int ultimo_codigo){
+
+        Cliente.ultimo_codigo = ultimo_codigo;
+
+    }
 
     public void set_nome(String nome){
 

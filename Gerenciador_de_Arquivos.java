@@ -26,6 +26,8 @@ public class Gerenciador_de_Arquivos {
     private final String arquivo_item_de_vendas_temp = "./arquivos/item_de_vendas_temp.txt";
     private final String arquivo_produtos_temp = "./arquivos/produtos_temp.txt";
 
+    private int indice_atual;
+
     // getters
 
     public String caminho_por_tipo_de_classe(String tipo_classe) throws IOException {
@@ -96,9 +98,23 @@ public class Gerenciador_de_Arquivos {
 
     // preparar linhas
 
-    public String montar_linha(ArrayList<String> linha){
+    public String montar_linha(ArrayList<Object> linha){
 
-        String linha_em_string = String.join(";;", linha);
+        for(int i = 0; i < linha.size(); i++){
+
+            if(linha.get(i) instanceof ArrayList){
+
+                ArrayList<?> sub_linha = (ArrayList<?>) linha.get(i);   
+
+                String sub_linha_em_string = String.join("|", sub_linha.stream().map(String::valueOf).toList());
+
+                linha.set(i, sub_linha_em_string);
+
+            }
+
+        }
+
+        String linha_em_string = String.join(";;", linha.stream().map(String::valueOf).toList());
 
         return linha_em_string;
 
@@ -230,7 +246,7 @@ public class Gerenciador_de_Arquivos {
 
             String[] lista_dados = linha.split(";;");
 
-            // esse bloco de código antes do switch foi feito para pegar a linha do arquivo codigos e ver os ultimos códigos de cada classe para reatribuir elas após reinicialização do programa
+            // esse bloco de código abaixo e antes do switch foi feito para pegar a única linha do arquivo "codigos" e verificar os ultimos códigos de cada classe para reatribuir elas após reinicialização do programa
 
             ArrayList<String> temp = new ArrayList();
             temp.add("");
@@ -241,40 +257,56 @@ public class Gerenciador_de_Arquivos {
 
                 case "c" -> {
 
-                    int ultimo_codigo = Integer.parseInt(linha_codigos.split(";;")[0]);
+                    int ultimo_codigo = Integer.parseInt(linha_codigos.split(";;")[0]); 
+                    
+                    Cliente c = new Cliente(Integer.parseInt(lista_dados[0]), lista_dados[1], lista_dados[2], lista_dados[3]);
+                    
+                    c.set_ultimo_codigo(ultimo_codigo);
 
-                    Cliente c = new Cliente(ultimo_codigo, lista_dados[1], lista_dados[2], lista_dados[3]);
+                    this.indice_atual = c.get_codigo();
 
                     return c;
                     
                 }
 
-                case "i" -> {
-
-
-                    //Item_de_Vendas i = new Item_de_Vendas(lista_dados[0], lista_dados[1], lista_dados[2], lista_dados[3], lista_dados[4]);
-
-                    //return i;
-
-                }
-
                 case "p" -> {
 
-                    //int ultimo_codigo = Integer.parseInt(linha_codigos.split(";;")[1]);
+                    int ultimo_codigo = Integer.parseInt(linha_codigos.split(";;")[1]);
 
-                    //Produto p = new Produto(ultimo_codigo, lista_dados[1], lista_dados[2], lista_dados[3], lista_dados[4], lista_dados[5]);
+                    Produto p = new Produto(Integer.parseInt(lista_dados[0]), lista_dados[1], Double.parseDouble(lista_dados[2]), Double.parseDouble(lista_dados[3]), Integer.parseInt(lista_dados[4]), Integer.parseInt(lista_dados[5]));
 
-                    //return p;
+                    p.set_ultimo_codigo(ultimo_codigo);
+
+                    this.indice_atual = p.get_codigo();
+
+                    return p;
 
                 }
                 
                 case "v" -> {
 
-                    //int ultimo_codigo = Integer.parseInt(linha_codigos.split(";;")[2]);
+                    int ultimo_codigo = Integer.parseInt(linha_codigos.split(";;")[2]);
 
-                    //Venda v = new Venda(ultimo_codigo, lista_dados[1], lista_dados[2], lista_dados[3], lista_dados[4], lista_dados[5]);
+                    String[] cod_prod_str = lista_dados[5].split("\\|");
+                    String[] quant_prod_str = lista_dados[6].split("\\|");
 
-                    //return v;
+                    ArrayList<Integer> cod_produtos = new ArrayList<>();
+                    ArrayList<Integer> quant_produtos = new ArrayList<>();
+
+                    for(int i = 0; i < cod_prod_str.length; i++){
+
+                        cod_produtos.add(Integer.valueOf(cod_prod_str[i]));
+                        quant_produtos.add(Integer.valueOf(quant_prod_str[i]));
+
+                    }
+
+                    Venda v = new Venda(Integer.parseInt(lista_dados[0]), lista_dados[1], lista_dados[2], lista_dados[3], Integer.parseInt(lista_dados[4]), cod_produtos, quant_produtos);
+
+                    v.set_ultimo_codigo(ultimo_codigo);
+
+                    this.indice_atual = v.get_codigo();
+
+                    return v;
 
                 }
 
@@ -319,7 +351,12 @@ public class Gerenciador_de_Arquivos {
 
             while ((linha_atual = reader.readLine()) != null) {
 
-                resposta.add(this.instanciar_por_linha(tipo_classe, linha_atual));
+                Object objeto = this.instanciar_por_linha(tipo_classe, linha_atual);
+
+                while (resposta.size() <= this.indice_atual) {
+                    resposta.add(null);
+                }
+                resposta.set(this.indice_atual, objeto);
 
             }
 
