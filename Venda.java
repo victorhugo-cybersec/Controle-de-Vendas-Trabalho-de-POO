@@ -3,7 +3,7 @@ import java.util.ArrayList;
 public class Venda {
     
     private static int ultimo_codigo = 0;
-    private final int codigo;
+    private final Integer codigo;
     private String data_venda;
     private String data_vencimento;
     private String tipo_venda;
@@ -91,4 +91,20 @@ public class Venda {
         return this.data_vencimento;
     
     }
+
+    public ArrayList<Object> get_tudo(){
+
+        ArrayList<Object> resultado = new ArrayList<>();
+
+        resultado.add(this.data_venda);
+        resultado.add(this.data_vencimento);
+        resultado.add(this.tipo_venda);
+        resultado.add(this.codigo_cliente);
+        resultado.add(this.codigos_produtos);
+        resultado.add(this.quantidade_produtos);
+        
+        return resultado;
+
+    }
+
 }

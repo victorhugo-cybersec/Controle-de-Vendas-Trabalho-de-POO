@@ -7,8 +7,8 @@ public class Produto {
     private final int codigo;
     private int estoque;
     private int estoque_minimo;
-    private double valor_venda;
-    private double valor_compra;
+    private final double valor_venda;
+    private final double valor_compra;
 
     public Produto(int codigo, String nome, double valor_compra, double valor_venda, int estoque, int estoque_minimo){
 

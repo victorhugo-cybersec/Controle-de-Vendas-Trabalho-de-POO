@@ -311,4 +311,45 @@ public class Sistema {
 
     }
 
+    public void efetuar_venda(String data_venda, String data_vencimento, String tipo_venda, int codigo_cliente, ArrayList<Integer> codigos_produtos, ArrayList<Integer> quantidade_produtos) throws IOException{
+
+        try{
+
+            Venda v;
+
+            if(tipo_venda.equals("Vista")){
+
+                v = new Venda(data_venda, data_venda, tipo_venda, -1, codigos_produtos, quantidade_produtos);
+            
+            } else {
+
+                v = new Venda(data_venda, data_vencimento, tipo_venda, codigo_cliente, codigos_produtos, quantidade_produtos);
+
+            }
+
+            this.arquivos.adicionar_linha("v", this.arquivos.montar_linha(v.get_tudo()));
+
+            vendas.set(v.get_codigo(), v);
+
+            for(int i = 0; i < codigos_produtos.size(); i++){
+
+                ArrayList<Object> item_vendas = new ArrayList<>();
+
+                item_vendas.add(v.get_codigo());
+                item_vendas.add(codigos_produtos.get(i));
+                item_vendas.add(quantidade_produtos.get(i));
+                item_vendas.add(quantidade_produtos.get(i) * produtos.get(codigos_produtos.get(i)).get_valor_venda());
+
+                this.arquivos.adicionar_linha("i", this.arquivos.montar_linha(item_vendas));
+
+            }
+
+        } catch (IOException e){
+            
+            throw e;
+
+        }
+
+    }
+
 }
