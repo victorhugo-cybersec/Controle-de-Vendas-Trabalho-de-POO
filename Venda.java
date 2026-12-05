@@ -68,4 +68,11 @@ public class Venda {
     public String get_tipo_venda(){
         return this.tipo_venda;
     }
+
+    public String get_data_venda(){
+    return this.data_venda;
+    }
+    public String get_data_vencimento(){
+    return this.data_vencimento;
+    }
 }
