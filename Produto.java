@@ -3,7 +3,7 @@ import java.util.ArrayList;
 public class Produto {
     
     private String nome;
-    private static int ultimo_codigo = 0;
+    public static int ultimo_codigo = 0;
     private final int codigo;
     private int estoque;
     private int estoque_minimo;

@@ -1,5 +1,7 @@
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -128,7 +130,7 @@ public class Sistema {
         
         for (Produto p : this.produtos){
         
-            if (p.get_estoque() < p.get_estoque_minimo()){
+            if (p != null && p.get_estoque() < p.get_estoque_minimo()){
         
                 result.append(p.get_codigo());
                 result.append(" - ");
@@ -227,7 +229,7 @@ public class Sistema {
 
             String linha_montada = this.arquivos.montar_linha(c.get_tudo());
 
-            this.arquivos.adicionar_linha("p", linha_montada);
+            this.arquivos.adicionar_linha("c", linha_montada);
             
         } catch(IOException e) {
 
@@ -279,27 +281,42 @@ public class Sistema {
 
     // seção de vendas
 
-    public boolean altera_estoque_produtos(int codigo_produto, int quantidade){
+    public boolean altera_estoque_produtos(int codigo_produto, int quantidade) throws IOException{
 
         for (int i = 0; i < this.produtos.size(); i++){
 
-            if(this.produtos.get(i).get_codigo() == codigo_produto){
+            try {
+                if(this.produtos.get(i) != null){
 
-                int estoque = this.produtos.get(i).get_estoque();
+                if(this.produtos.get(i).get_codigo() == codigo_produto){
 
-                if((estoque - quantidade) >= 0){
+                    int estoque = this.produtos.get(i).get_estoque();
 
-                    this.produtos.get(i).set_estoque(estoque - quantidade);
+                    if((estoque - quantidade) >= 0){
 
-                    return true;
-                
-                } else {
-                
-                    System.out.println("quantidade solicitada pelo produto de código" + this.produtos.get(i).get_codigo() + " está indisponível.");
+                        Produto temp = this.produtos.get(i);
 
-                    return false;
+                        this.produtos.get(i).set_estoque(estoque - quantidade);
+
+                        this.arquivos.substituir_linha("p", this.arquivos.montar_linha(temp.get_tudo()), this.arquivos.montar_linha(this.produtos.get(i).get_tudo()));
+
+                        return true;
                     
+                    } else {
+                    
+                        System.out.println("quantidade solicitada pelo produto de código" + this.produtos.get(i).get_codigo() + " está indisponível.");
+
+                        return false;
+                        
+                    }
+
                 }
+
+                }
+            
+            } catch(IOException e){
+
+                throw e;
 
             }
 
@@ -329,7 +346,14 @@ public class Sistema {
 
             this.arquivos.adicionar_linha("v", this.arquivos.montar_linha(v.get_tudo()));
 
-            vendas.set(v.get_codigo(), v);
+            while (this.vendas.size() <= v.get_codigo()) {
+
+                this.vendas.add(null);
+
+            }
+
+            this.vendas.set(v.get_codigo(), v);
+
 
             for(int i = 0; i < codigos_produtos.size(); i++){
 
@@ -346,6 +370,20 @@ public class Sistema {
 
         } catch (IOException e){
             
+            throw e;
+
+        }
+
+    }
+
+    public void encerrar_programa() throws IOException{
+
+        try{
+
+            Files.writeString(Path.of(arquivos.caminho_por_tipo_de_classe("codigos")), Cliente.ultimo_codigo + ";;" + Produto.ultimo_codigo + ";;" + Venda.ultimo_codigo);
+        
+        } catch (IOException e) {
+
             throw e;
 
         }

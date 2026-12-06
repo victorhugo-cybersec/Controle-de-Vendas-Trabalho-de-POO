@@ -2,7 +2,7 @@ import java.util.ArrayList;
 
 public class Venda {
     
-    private static int ultimo_codigo = 0;
+    public static int ultimo_codigo = 0;
     private final Integer codigo;
     private String data_venda;
     private String data_vencimento;
@@ -13,6 +13,8 @@ public class Venda {
 
     public Venda (int codigo, String data_venda, String data_vencimento, String tipo_venda, int codigo_cliente, ArrayList<Integer> codigos_produtos, ArrayList<Integer> quantidade_produtos){
         this.codigo = codigo;
+        this.data_venda = data_venda;
+        this.data_vencimento = data_vencimento;
         this.codigos_produtos = codigos_produtos;
         this.quantidade_produtos = quantidade_produtos;
         this.tipo_venda = tipo_venda;
@@ -22,10 +24,12 @@ public class Venda {
     public Venda (String data_venda, String data_vencimento, String tipo_venda, int codigo_cliente, ArrayList<Integer> codigos_produtos, ArrayList<Integer> quantidade_produtos){
         Venda.ultimo_codigo += 1;
         this.codigo = Venda.ultimo_codigo;
-        this.codigos_produtos = codigos_produtos;
-        this.quantidade_produtos = quantidade_produtos;
+        this.data_venda = data_venda;
+        this.data_vencimento = data_vencimento;
         this.tipo_venda = tipo_venda;
         this.codigo_cliente = codigo_cliente;
+        this.codigos_produtos = codigos_produtos;
+        this.quantidade_produtos = quantidade_produtos;
     }
 
     // setters
@@ -34,8 +38,8 @@ public class Venda {
         this.data_venda = data_venda;
     }
 
-    public void set_data_vencimento(String data_venda) {
-        this.data_venda = data_venda;
+    public void set_data_vencimento(String data_vencimento) {
+        this.data_vencimento = data_vencimento;
     }
 
     public void set_tipo_venda(String tipo_venda){
@@ -96,6 +100,7 @@ public class Venda {
 
         ArrayList<Object> resultado = new ArrayList<>();
 
+        resultado.add(this.codigo);
         resultado.add(this.data_venda);
         resultado.add(this.data_vencimento);
         resultado.add(this.tipo_venda);
