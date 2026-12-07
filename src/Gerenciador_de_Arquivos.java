@@ -11,20 +11,20 @@ public class Gerenciador_de_Arquivos {
 
     // caminho dos arquivos
 
-    private final String arquivo_vendas = "./arquivos/vendas.txt";
-    private final String arquivo_cliente = "./arquivos/cliente.txt";
-    private final String arquivo_item_de_vendas = "./arquivos/item_de_vendas.txt";
-    private final String arquivo_produtos = "./arquivos/produtos.txt";
+    private final String arquivo_vendas = "arquivos/vendas.txt";
+    private final String arquivo_cliente = "arquivos/cliente.txt";
+    private final String arquivo_item_de_vendas = "arquivos/item_de_vendas.txt";
+    private final String arquivo_produtos = "arquivos/produtos.txt";
 
     // para recuperar o "último_código" das classes.
-    private final String arquivo_codigos = "./arquivos/codigos.txt";
+    private final String arquivo_codigos = "arquivos/codigos.txt";
 
     // caminho para arquivos temporários (para deletar/substituir linhas) (só é backend, evitar criação desse/nesse arquivo)
 
-    private final String arquivo_vendas_temp = "./arquivos/vendas_temp.txt";
-    private final String arquivo_cliente_temp = "./arquivos/cliente_temp.txt";
-    private final String arquivo_item_de_vendas_temp = "./arquivos/item_de_vendas_temp.txt";
-    private final String arquivo_produtos_temp = "./arquivos/produtos_temp.txt";
+    private final String arquivo_vendas_temp = "arquivos/vendas_temp.txt";
+    private final String arquivo_cliente_temp = "arquivos/cliente_temp.txt";
+    private final String arquivo_item_de_vendas_temp = "arquivos/item_de_vendas_temp.txt";
+    private final String arquivo_produtos_temp = "arquivos/produtos_temp.txt";
 
     private int indice_atual;
 
@@ -248,7 +248,7 @@ public class Gerenciador_de_Arquivos {
 
             // esse bloco de código abaixo e antes do switch foi feito para pegar a única linha do arquivo "codigos" e verificar os ultimos códigos de cada classe para reatribuir elas após reinicialização do programa
 
-            ArrayList<String> temp = new ArrayList();
+            ArrayList<String> temp = new ArrayList<>();
             temp.add("");
 
             String linha_codigos = procurar_linha("codigos", temp);
@@ -325,7 +325,7 @@ public class Gerenciador_de_Arquivos {
 
     public ArrayList<Object> criar_lista_por_arquivo(String tipo_classe) throws IOException{
         
-        ArrayList<Object> resposta = new ArrayList();
+        ArrayList<Object> resposta = new ArrayList<>();
 
         try {
 

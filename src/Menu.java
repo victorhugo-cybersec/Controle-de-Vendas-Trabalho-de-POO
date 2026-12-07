@@ -4,7 +4,7 @@ import java.util.*;
 public class Menu {
     private final Scanner input = new Scanner(System.in);
     private final Gerenciador_de_Arquivos gerenciador = new Gerenciador_de_Arquivos();
-
+    private final String padrao_de_data = "YYYY/mm/dd";
     private Sistema sistema;
     private static boolean running = false;
 
@@ -21,6 +21,7 @@ public class Menu {
     }
 
     private void imprime_menu(){
+        input.nextLine();
         System.out.println("Manuntencao de Arquivo de Produtos: 0");
         System.out.println("Manuntencao de Arquivo de Clientes: 1");
         System.out.println("Manuntencao de Arquivo de Vendas: 2");
@@ -29,29 +30,30 @@ public class Menu {
         int escolha = input.nextInt();
 
         switch(escolha){
-            case 0:
+            case 0 -> {
                 System.out.println("Arquivo de Produtos:");
                 imprime_submenu("Produto");
-                break;
-            case 1:
+            }
+            case 1 -> {
                 System.out.println("Arquivo de Clientes:");
                 imprime_submenu("Cliente");
-                break;
-            case 2:
+            }
+            case 2 -> {
                 System.out.println("Arquivo de Vendas:");
                 realizar_venda();
-                break;
-            case 3:
+            }
+            case 3 -> {
                 System.out.println("Consultas:");
                 imprime_submenu_consulta();
-                break;
-            case 4:
+            }
+            case 4 -> {
                 System.out.println("========================");
                 running = false;
-                break;
-            default:
+            }
+            default -> {
                 System.out.println("Opcao invalida");
                 imprime_menu();
+            }
         }
 
 
@@ -67,36 +69,43 @@ public class Menu {
         System.out.println("Voltar para Menu: 4");
         int escolha = input.nextInt();
         int codigo;
-        switch(escolha){
-            case 0:
-                if (tipo_submenu.equals("Cliente"))
-                    cadastrar_cliente();
-                else if (tipo_submenu.equals("Produto"))
-                    cadastrar_produto();
-                break;
-            case 1:
-                System.out.println("Digite o codigo do " + tipo_submenu + ": ");
-                codigo  = input.nextInt();
+        try {
+            switch (escolha) {
+                case 0 -> {
+                    if (tipo_submenu.equals("Cliente"))
+                        cadastrar_cliente();
+                    else if (tipo_submenu.equals("Produto"))
+                        cadastrar_produto();
+                }
+                case 1 -> {
+                    System.out.println("Digite o codigo do " + tipo_submenu + ": ");
+                    codigo = input.nextInt();
 
-                if (tipo_submenu.equals("Cliente"))
-                    imprime_dados_cliente(sistema.get_clientes().get(codigo));
-                else if (tipo_submenu.equals("Produto"))
-                    imprime_dados_produto(sistema.get_produtos().get(codigo));
-                break;
-            case 2:
-                System.out.println("Digite o codigo do " + tipo_submenu + ": ");
-                codigo = input.nextInt();
-                //exclui
-                break;
-            case 3:
-                System.out.println("Digite o codigo do " + tipo_submenu + ": ");
-                codigo = input.nextInt();
-                System.out.println("Digite o nome do " + tipo_submenu + ": ");
-                String nome = input.next();
-                break;
-            case 4:
-                imprime_menu();
-                break;
+                    if (tipo_submenu.equals("Cliente"))
+                        imprime_dados_cliente(sistema.get_clientes().get(codigo));
+                    else if (tipo_submenu.equals("Produto"))
+                        imprime_dados_produto(sistema.get_produtos().get(codigo));
+                }
+                case 2 -> {
+                    System.out.println("Digite o codigo do " + tipo_submenu + ": ");
+                    codigo = input.nextInt();
+                    if (tipo_submenu.equals("Cliente"))
+                        sistema.excluir_cliente(codigo);
+                    else if (tipo_submenu.equals("Produto"))
+                        sistema.excluir_produto(codigo);
+                }
+                case 3 -> {
+                    if (tipo_submenu.equals("Cliente"))
+                        alterar_cliente();
+                    else if (tipo_submenu.equals("Produto"))
+                        alterar_produto();
+                }
+                case 4 -> imprime_menu();
+                default -> imprime_menu();
+
+            }
+        }catch(Exception e){
+            imprime_menu();
         }
 
     }
@@ -106,32 +115,51 @@ public class Menu {
         System.out.println("Codigo e Descricao de Produtos com Estoque Abaixo: 1");
         int escolha = input.nextInt();
         switch(escolha){
-            case 0:
-                System.out.println("Padrao de formatacao: dd/mm/YYYY");
+            case 0 -> {
+                System.out.println("Padrao de formatacao: " + padrao_de_data);
+
                 System.out.println("Digite a data Inicial: ");
                 String data_inicio = input.next();
                 System.out.println("Digite a data Final: ");
                 String data_fim = input.next();
                 System.out.println(sistema.get_num_vendas_em_periodo(data_inicio, data_fim));
-                break;
-            case 1:
-                System.out.println(sistema.get_produto_abaixo_estoque_min());
-                break;
+            }
+            case 1 -> System.out.println(sistema.get_produto_abaixo_estoque_min());
         }
         imprime_menu();
     }
 
     private void imprime_dados_produto(Produto p){
-        System.out.println(p.get_codigo());
-        System.out.println(p.get_estoque());
-        System.out.println(p.get_estoque_minimo());
+
+        StringBuilder string = new StringBuilder();
+
+        string.append(p.get_codigo());
+        string.append("-");
+        string.append(p.get_nome());
+        string.append("-");
+        string.append(p.get_valor_compra());
+        string.append("-");
+        string.append(p.get_valor_venda());
+        string.append("-");
+        string.append(p.get_estoque());
+        string.append("-");
+        string.append(p.get_estoque_minimo());
+
+        System.out.println(string);
     }
 
     private void imprime_dados_cliente(Cliente c){
-        System.out.println(c.get_codigo());
-        System.out.println(c.get_endereco());
-        System.out.println(c.get_telefone());
-        System.out.println(c.get_nome());
+        StringBuilder string = new StringBuilder();
+
+        string.append(c.get_codigo());
+        string.append("-");
+        string.append(c.get_nome());
+        string.append("-");
+        string.append(c.get_endereco());
+        string.append("-");
+        string.append(c.get_telefone());
+
+        System.out.println(string);
     }
 
     public void remove_cliente(int index){
@@ -158,17 +186,22 @@ public class Menu {
         try {
             System.out.println("Digite o nome do Produto: ");
             String nome = input.next();
+
             System.out.println("Digite o estoque do Produto: ");
             int estoque = input.nextInt();
+
             System.out.println("Digite o estoque minimo do Produto: ");
             int estoque_minimo = input.nextInt();
+
             System.out.println("Digite o Valor de Venda");
             double valor_venda = input.nextDouble();
+
             System.out.println("Digite o Valor de Compra");
             double valor_compra = input.nextDouble();
 
             sistema.cadastrar_novo_produto(nome, valor_compra, valor_venda, estoque, estoque_minimo);
             imprime_menu();
+
         }catch(Exception e) {
             imprime_menu();
         }
@@ -178,16 +211,18 @@ public class Menu {
         try {
             System.out.println("Digite o nome do Produto: ");
             String nome = input.next();
+
             System.out.println("Digite o estoque do Produto: ");
             String telefone = input.next();
+
             System.out.println("Digite o estoque do Produto: ");
             String endereco = input.next();
 
             Cliente c = new Cliente(nome, endereco, telefone);
             sistema.cadastrar_novo_cliente(nome, telefone, endereco);
             imprime_menu();
-        }catch(Exception e){
 
+        }catch(Exception e){
             imprime_menu();
         }
     }
@@ -196,46 +231,67 @@ public class Menu {
     public void realizar_venda(){
         try {
             boolean venda_realizada = false;
+
+            System.out.println("Tipo da Venda\nA vista: 0\nPrazo: 1");
+            int escolha_tipo_venda = input.nextInt();
             int codigo_cliente = -1;
-            System.out.println("Codigo do Cliente: ");
-            codigo_cliente = input.nextInt();
+            String tipo_venda = "";
+
+            System.out.println("Padrao de formatacao: " + padrao_de_data);
+
+            System.out.println("Data da Venda: ");
+            String data_venda = input.next();
+
+            String data_vencimento = data_venda;
+
+            switch(escolha_tipo_venda){
+                case 0 -> tipo_venda = "Vista";
+                case 1 -> {
+                    tipo_venda = "Prazo";
+                    System.out.println("Codigo do Cliente: ");
+                    codigo_cliente = input.nextInt();
+
+                    System.out.println("Data de Vencimento: ");
+                    data_vencimento = input.next();
+                }
+                default -> {
+                    System.out.println("Opcao inexistente cancelando venda");
+                    imprime_menu();
+                }
+            }
+
+
             ArrayList<Integer> codigos = new ArrayList<>();
             ArrayList<Integer> quantidades = new ArrayList<>();
+
+
+            int index = 0;
             while (!venda_realizada) {
                 codigos.add(pega_produtos());
+
+
                 System.out.println("Quantidade: ");
                 quantidades.add(input.nextInt());
+
+                sistema.altera_estoque_produtos(codigos.get(index), quantidades.get(index));
 
                 System.out.println("Adicionar outro produto?\nnao: 0\nsim: 1");
                 int escolha = input.nextInt();
                 switch (escolha) {
-                    case 0:
-                        venda_realizada = true;
-                        break;
-                    case 1:
-                        break;
-                    default:
+                    case 0 -> venda_realizada = true;
+                    case 1 -> {
+                    }
+                    default -> {
                         System.out.println("Opcao inexistente cancelando venda");
                         imprime_menu();
+                    }
                 }
+                index++;
             }
-            System.out.println("Data da Venda: ");
-            String data_venda = input.next();
-
-            System.out.println("Tipo da Venda: 0: A vista 1: Prazo");
-            int escolha_tipo_venda = input.nextInt();
-            String tipo_venda = escolha_tipo_venda == 0 ? "A vista" : "Prazo";
-
-            String data_vencimento = data_venda;
-
-            if (tipo_venda.equals("Prazo")) {
-                System.out.println("Data de Vencimento: ");
-                data_vencimento = input.next();
-                codigo_cliente = -1;
-            }
-
             sistema.efetuar_venda(data_venda, data_vencimento, tipo_venda, codigo_cliente, codigos, quantidades);
+
             imprime_menu();
+
         }catch(Exception e){
             imprime_menu();
         }
@@ -250,4 +306,52 @@ public class Menu {
         return input.nextInt();
     }
 
+
+    public void alterar_cliente(){
+        try {
+            System.out.println("Codigo do Cliente: ");
+            int codigo_cliente = input.nextInt();
+
+            System.out.println("Nome do Cliente: ");
+            String nome = input.next();
+
+            System.out.println("Endereço do Cliente: ");
+            String endereco = input.next();
+
+            System.out.println("Telefone do Cliente: ");
+            String telefone = input.next();
+
+            sistema.alterar_cliente(codigo_cliente, nome, endereco, telefone);
+            imprime_menu();
+        }catch(Exception e){
+            imprime_menu();
+        }
+    }
+
+    public void alterar_produto(){
+        try {
+            System.out.println("Codigo do Produto: ");
+            int codigo_cliente = input.nextInt();
+
+            System.out.println("Nome do Produto: ");
+            String nome = input.next();
+
+            System.out.println("Valor de Venda");
+            double valor_venda = input.nextDouble();
+
+            System.out.println("Valor de Compra");
+            double valor_compra = input.nextDouble();
+
+            System.out.println("Estoque do Produto");
+            int estoque = input.nextInt();
+
+            System.out.println("Estoque minimo do Produto");
+            int estoque_minimo = input.nextInt();
+
+            sistema.alterar_produto(codigo_cliente, nome, valor_venda, valor_compra, estoque, estoque_minimo);
+            imprime_menu();
+        }catch (Exception e){
+            imprime_menu();
+        }
+    }
 }

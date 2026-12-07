@@ -18,7 +18,7 @@ public class Sistema {
 
         if(produtos != null){
 
-            ArrayList<Produto> novoprodutos = new ArrayList();
+            ArrayList<Produto> novoprodutos = new ArrayList<>();
 
             for(Object p : produtos){
 
