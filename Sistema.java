@@ -104,24 +104,30 @@ public class Sistema {
 
     }
 
-    public int get_num_vendas_em_periodo(String data_inicial, String data_final){
-
+    public int get_num_vendas_em_periodo(String data_inicial, String data_final) {
         int result = 0;
 
         LocalDate data_i = get_data_formatada(data_inicial);
-
         LocalDate data_f = get_data_formatada(data_final);
 
-        for (Venda v : this.vendas){
+        for (Venda v : this.vendas) {
+            if (v == null) {
+                continue;
+            }
 
-            LocalDate venda = get_data_formatada(v.get_data_venda());
+            try {
+                LocalDate venda_inicial = get_data_formatada(v.get_data_venda());
+                LocalDate venda_final = get_data_formatada(v.get_data_vencimento());
 
-            if(venda.isAfter(data_i) && venda.isBefore(data_f)) result += 1;
-            
+                if (!venda_inicial.isBefore(data_i) && !venda_final.isAfter(data_f)) {
+                    result += 1;
+                }
+            } catch (Exception e) {
+                System.out.println("Aviso: venda de codigo " + v.get_codigo() + " ignorada por data invalida (" + e.getMessage() + ").");
+            }
         }
 
         return result;
-
     }
 
     public String get_produto_abaixo_estoque_min(){
