@@ -181,9 +181,37 @@ public class Sistema {
 
         try{
 
-            this.arquivos.deletar_linha("p", this.arquivos.montar_linha(this.produtos.get(codigo_produto).get_tudo()));
+            boolean sem_vendas = true;
 
-            this.produtos.set(codigo_produto, null);
+            for(Venda v : this.vendas){
+
+                for(int i = 0; i < v.get_codigos_produtos().size(); i++){
+
+                    if(v.get_codigos_produtos().get(i) == codigo_produto){
+
+                        sem_vendas = false;
+
+                    }
+
+                }
+
+            }
+
+            if(sem_vendas){
+
+                this.arquivos.deletar_linha("p", this.arquivos.montar_linha(this.produtos.get(codigo_produto).get_tudo()));
+
+                this.produtos.set(codigo_produto, null);
+
+                System.out.println("Produto excluído com sucesso!");
+
+            } else {
+
+                System.out.println("Produto não foi excluído: Vendas vinculadas ao produto.");
+
+            }
+
+            
 
         } catch(IOException e){
 
@@ -230,6 +258,8 @@ public class Sistema {
             String linha_montada = this.arquivos.montar_linha(c.get_tudo());
 
             this.arquivos.adicionar_linha("c", linha_montada);
+
+            System.out.println("Cliente cadastrado com sucesso!");
             
         } catch(IOException e) {
 
@@ -249,10 +279,32 @@ public class Sistema {
 
         try {
 
-            this.arquivos.deletar_linha("c", this.arquivos.montar_linha(this.clientes.get(codigo_cliente).get_tudo()));
+            boolean sem_vendas = true;
 
-            this.clientes.set(codigo_cliente, null);
-            
+            for(Venda v : this.vendas){
+
+                if(v.get_codigo() == codigo_cliente){
+
+                    sem_vendas = false;
+
+                }
+
+            }
+
+            if(sem_vendas){
+
+                this.arquivos.deletar_linha("c", this.arquivos.montar_linha(this.clientes.get(codigo_cliente).get_tudo()));
+
+                this.clientes.set(codigo_cliente, null);
+
+                System.out.println("Cliente excluído com sucesso!");
+                
+            } else {
+
+                System.out.println("Cliente não pode ser excluído: Vendas vinculadas ao cliente.");
+
+            }
+
         } catch (IOException e) {
 
             throw e;
@@ -281,7 +333,30 @@ public class Sistema {
 
     // seção de vendas
 
-    public boolean altera_estoque_produtos(int codigo_produto, int quantidade) throws IOException{
+    public boolean verificar_estoque_produto(int codigo_produto, int quantidade){
+
+        for (int i = 0; i < this.produtos.size(); i++){
+
+
+            if(this.produtos.get(i) != null){
+
+                if(this.produtos.get(i).get_codigo() == codigo_produto){
+
+                    int estoque = this.produtos.get(i).get_estoque();
+
+                    return (estoque - quantidade) >= 0;
+
+                }
+
+            }
+
+        }
+
+        return false;
+
+    }
+
+    public void altera_estoque_produtos(int codigo_produto, int quantidade) throws IOException{
 
         for (int i = 0; i < this.produtos.size(); i++){
 
@@ -300,13 +375,11 @@ public class Sistema {
 
                         this.arquivos.substituir_linha("p", this.arquivos.montar_linha(temp.get_tudo()), this.arquivos.montar_linha(this.produtos.get(i).get_tudo()));
 
-                        return true;
                     
                     } else {
                     
                         System.out.println("quantidade solicitada pelo produto de código" + this.produtos.get(i).get_codigo() + " está indisponível.");
 
-                        return false;
                         
                     }
 
@@ -322,9 +395,7 @@ public class Sistema {
 
         }
 
-        System.out.println("produto de código " + codigo_produto + " não foi");
-
-        return false;
+        System.out.println("produto de código " + codigo_produto + " não pode ser vendido");
 
     }
 
